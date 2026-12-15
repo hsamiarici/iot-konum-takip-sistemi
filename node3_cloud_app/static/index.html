@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>IoT Konum Takip &amp; Geofencing Dashboard (PC-3 Cloud)</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" id="conn-dot" aria-hidden="true"></span>
+      <div>
+        <h1>IoT Dağıtık Konum Takip &amp; Sis Bilişim Paneli</h1>
+        <p class="subtitle">3-Düğüm Testbed: Edge (PC-1) &rarr; Fog/Gateway (PC-2) &rarr; Cloud (PC-3)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="status-pill" id="ws-status">Bağlanıyor...</span>
+      <button type="button" class="btn secondary" id="btn-center">Cihaza Odaklan</button>
+      <button type="button" class="btn danger" id="btn-clear">Rotayı Temizle</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-panel" aria-label="Canlı Konum Haritası">
+      <div id="map"></div>
+      <div class="geofence-bar">
+        <label for="radius-slider">
+          Sanal Çit Yarıçapı (Haversine): <strong id="radius-label">650 m</strong>
+        </label>
+        <input type="range" id="radius-slider" min="200" max="1500" step="50" value="650">
+        <span class="geo-badge inside" id="geo-status-badge">GÜVENLİ BÖLGE İÇİ</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Anlık Telemetri (<span id="dev-id">TRK-001</span>)</h2>
+        <div class="metrics-grid">
+          <div class="metric">
+            <span class="label">Hız</span>
+            <strong class="value" id="m-speed">-- km/h</strong>
+          </div>
+          <div class="metric">
+            <span class="label">Sıcaklık</span>
+            <strong class="value" id="m-temp">-- °C</strong>
+          </div>
+          <div class="metric">
+            <span class="label">Batarya</span>
+            <strong class="value" id="m-bat">-- %</strong>
+          </div>
+          <div class="metric">
+            <span class="label">Uydu / RSSI</span>
+            <strong class="value" id="m-radio">--</strong>
+          </div>
+          <div class="metric">
+            <span class="label">Merkeze Mesafe</span>
+            <strong class="value" id="m-dist">-- m</strong>
+          </div>
+          <div class="metric">
+            <span class="label">Uçtan Uca Gecikme</span>
+            <strong class="value" id="m-lat">-- ms</strong>
+          </div>
+        </div>
+        <p class="note-line" id="m-note">Telemetri verisi bekleniyor...</p>
+      </section>
+
+      <section class="card">
+        <h2>Sis Bilişim (Fog) Bant Genişliği Analizi</h2>
+        <div class="fog-stats">
+          <div class="stat-row">
+            <span>Ham / İletilen / Elenen Paket</span>
+            <strong id="s-packets">0 / 0 / 0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Bant Genişliği Tasarrufu</span>
+            <strong class="accent" id="s-bw">%0.0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Paket Seyreltme (Dead-band)</span>
+            <strong id="s-pkt-red">%0.0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Fog Yerel Alarm Sayısı</span>
+            <strong id="s-fog-alerts">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card alerts-card">
+        <h2>Canlı Alarm Günlüğü (Fog &amp; Cloud)</h2>
+        <ul class="alert-list" id="alert-list" aria-live="polite">
+          <li class="empty">Henüz alarm kaydı yok.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

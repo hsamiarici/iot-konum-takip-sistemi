@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Veritabanı ve geçici loglar
+*.db
+*.sqlite3
+*.log
+node1_edge/offline_buffer.jsonl
+
+# IDE ve OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,361 @@
+@layer reset, base, theme, components, utilities;
+
+@layer theme {
+  :root {
+    color-scheme: light dark;
+
+    --bg-light: #f4f6fa;
+    --bg-dark: #0f172a;
+    --surface-light: #ffffff;
+    --surface-dark: #1e293b;
+    --surface-alt-light: #eef2f7;
+    --surface-alt-dark: #0b1220;
+    --text-light: #0f172a;
+    --text-dark: #f1f5f9;
+    --muted-light: #475569;
+    --muted-dark: #94a3b8;
+    --border-light: #cbd5e1;
+    --border-dark: #334155;
+    --accent-light: #0284c7;
+    --accent-dark: #38bdf8;
+    --ok-light: #15803d;
+    --ok-dark: #4ade80;
+    --danger-light: #dc2626;
+    --danger-dark: #f87171;
+    --warn-light: #d97706;
+    --warn-dark: #fbbf24;
+
+    /* Fallback for browsers without light-dark() */
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --surface-alt: var(--surface-alt-light);
+    --text: var(--text-light);
+    --muted: var(--muted-light);
+    --border: var(--border-light);
+    --accent: var(--accent-light);
+    --ok: var(--ok-light);
+    --danger: var(--danger-light);
+    --warn: var(--warn-light);
+
+    @media (prefers-color-scheme: dark) {
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-alt: var(--surface-alt-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --border: var(--border-dark);
+      --accent: var(--accent-dark);
+      --ok: var(--ok-dark);
+      --danger: var(--danger-dark);
+      --warn: var(--warn-dark);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      --bg: light-dark(var(--bg-light), var(--bg-dark));
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+      --text: light-dark(var(--text-light), var(--text-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+      --ok: light-dark(var(--ok-light), var(--ok-dark));
+      --danger: light-dark(var(--danger-light), var(--danger-dark));
+      --warn: light-dark(var(--warn-light), var(--warn-dark));
+    }
+
+    accent-color: var(--accent);
+    scrollbar-color: var(--border) var(--surface-alt);
+  }
+}
+
+@layer reset {
+  html, body {
+    margin: 0;
+    padding: 0;
+    block-size: 100%;
+  }
+  h1, h2, p, ul {
+    margin: 0;
+  }
+}
+
+@layer base {
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100dvh;
+  }
+}
+
+@layer components {
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--surface);
+    border-block-end: 1px solid var(--border);
+
+    & h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    & .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-dot {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: 50%;
+    background: var(--warn);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 25%, transparent);
+
+    &.online {
+      background: var(--ok);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 25%, transparent);
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .status-pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+  }
+
+  .btn {
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.42rem 0.8rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+
+    &:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    &.danger {
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+    }
+  }
+
+  .layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    min-block-size: 0;
+  }
+
+  @media (max-width: 960px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .map-panel {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 420px;
+  }
+
+  #map {
+    flex: 1;
+    min-block-size: 380px;
+  }
+
+  .geofence-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.6rem 1rem;
+    background: var(--surface);
+    border-block-start: 1px solid var(--border);
+    font-size: 0.85rem;
+
+    & input[type="range"] {
+      flex: 1;
+      min-inline-size: 140px;
+    }
+  }
+
+  .geo-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.4rem;
+    letter-spacing: 0.03em;
+
+    &.inside {
+      background: color-mix(in srgb, var(--ok) 18%, transparent);
+      color: var(--ok);
+      border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent);
+    }
+
+    &.breach {
+      background: color-mix(in srgb, var(--danger) 20%, transparent);
+      color: var(--danger);
+      border: 1px solid color-mix(in srgb, var(--danger) 55%, transparent);
+    }
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 0.85rem;
+    background: var(--bg);
+    border-inline-start: 1px solid var(--border);
+    overflow-y: auto;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    padding: 0.85rem;
+
+    & h2 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-block-end: 0.65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .metric {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+
+    & .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    & .value {
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .note-line {
+    margin-block-start: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--surface-alt);
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.4rem;
+  }
+
+  .fog-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    padding-block-end: 0.35rem;
+
+    &:not(:last-child) {
+      border-block-end: 1px dashed var(--border);
+    }
+
+    & .accent {
+      color: var(--accent);
+    }
+  }
+
+  .alerts-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 180px;
+  }
+
+  .alert-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-block-size: 280px;
+    overflow-y: auto;
+
+    & li {
+      font-size: 0.78rem;
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.45rem;
+      background: var(--surface-alt);
+      border-inline-start: 3px solid var(--accent);
+
+      &.CRITICAL, &.HIGH {
+        border-inline-start-color: var(--danger);
+      }
+
+      &.MEDIUM {
+        border-inline-start-color: var(--warn);
+      }
+
+      &.INFO {
+        border-inline-start-color: var(--ok);
+      }
+
+      &.empty {
+        color: var(--muted);
+        border-inline-start-color: var(--border);
+      }
+    }
+  }
+
+  .alert-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-block-end: 0.2rem;
+  }
+}
