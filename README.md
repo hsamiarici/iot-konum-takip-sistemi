@@ -89,8 +89,25 @@ flowchart LR
 
 ---
 
-## Akademik Dokümantasyon
+## Akademik Dokümantasyon ve Çalışma Rehberleri
 
-* **[Teknik Rapor ve Mimari Analiz](docs/01_TEKNIK_RAPOR_VE_MIMARI.md):** Hangi teknikler, hangi veriler, hangi sinyaller, neden/nasıl/niçin gerekçeleri, alternatif teknoloji karşılaştırmaları, güç bütçesi ve güvenlik mimarisi.
+* **[Teknik Rapor ve Mimari Analiz](docs/01_TEKNIK_RAPOR_VE_MIMARI.md):** Hangi teknikler, hangi veriler, hangi sinyaller, neden/nasıl/niçin gerekçeleri, alternatif karşılaştırmaları, güç bütçesi, güvenlik mimarisi ve gerçek QoS 0 vs QoS 1 benchmark sonuçları.
 * **[Kurulum ve 3-PC Demo Rehberi](docs/02_KURULUM_VE_3PC_DEMO_REHBERI.md):** AP modu, güvenlik duvarı, Wireshark paket analizi ve sunum senaryosu.
-* **[Sunum Slayt Taslağı](docs/03_SUNUM_SLAYT_TASLAGI.md):** Slayt planı ve olası hoca soruları.
+* **[Sunum Slayt Taslağı](docs/03_SUNUM_SLAYT_TASLAGI.md):** 12 slaytlık akış ve temel jüri soruları.
+* **[Konu Anlatımı ve 15 Zorlu Soru-Cevap](docs/04_KONU_ANLATIMI_VE_SORU_CEVAP.md):** Tüm konuların sıfırdan mantığıyla anlatımı (GNSS, RSSI, NMEA, MQTT, Fog, Haversine, TLS) ve jüri hazırlığı.
+* **[Sunum Senaryosu, Rol Dağılımı ve B Planı](docs/05_SUNUM_SENARYOSU_VE_ROL_DAGILIMI.md):** Dakika dakika sunum kılavuzu ve acil durum kurtarma planı.
+
+---
+
+## Otomatik Testler ve QoS Benchmark
+
+```powershell
+# 9 birim + uçtan uca entegrasyon testi
+python -m unittest discover -s tests -v
+
+# QoS 0 vs QoS 1 ve Fog bant genişliği ölçüm deneyi
+python scripts/run_benchmark.py
+
+# Tek bilgisayarda tek tıkla 3-düğüm canlı demo
+.\scripts\start_local_demo.ps1
+```
